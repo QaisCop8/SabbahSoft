@@ -1,6 +1,6 @@
 import Link from "next/link"
-import type { Dict, Lang } from "@/lib/i18n"
-import { safeUrl, type Settings } from "@/lib/content"
+import { pick, type Dict, type Lang } from "@/lib/i18n"
+import { safeUrl, type Product, type Settings } from "@/lib/content"
 import { Facebook, Instagram, Linkedin, Whatsapp, Youtube } from "@/components/site/Icons"
 
 export const waLink = (number: string) => {
@@ -8,7 +8,7 @@ export const waLink = (number: string) => {
   return digits ? `https://wa.me/${digits}` : ""
 }
 
-export function Footer({ lang, t, s }: { lang: Lang; t: Dict; s: Settings }) {
+export function Footer({ lang, t, s, products }: { lang: Lang; t: Dict; s: Settings; products: Product[] }) {
   const socials = [
     { href: safeUrl(s.facebook), label: "Facebook", icon: <Facebook /> },
     { href: safeUrl(s.instagram), label: "Instagram", icon: <Instagram /> },
@@ -16,23 +16,41 @@ export function Footer({ lang, t, s }: { lang: Lang; t: Dict; s: Settings }) {
     { href: safeUrl(s.youtube), label: "YouTube", icon: <Youtube /> },
   ].filter((x) => x.href)
   const wa = waLink(s.whatsapp)
+  const address = lang === "ar" ? s.address_ar : s.address_en || s.address_ar
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <span className="brand-name">Sabbah<span>Soft</span></span>
-        <span style={{ fontSize: 14 }}>{t.footerTag} — sabbahsoft.com</span>
-        <span className="grow" />
-        <nav aria-label={lang === "ar" ? "روابط التذييل" : "Footer links"} style={{ display: "flex", gap: 22, fontSize: 14 }}>
-          <Link href={`/${lang}#solutions`}>{t.navSolutions}</Link>
-          <Link href={`/${lang}/news`}>{t.navNews}</Link>
-          <Link href={`/${lang}#contact`}>{t.navContact}</Link>
-        </nav>
-        {socials.length > 0 && (
-          <div className="socials">
-            {socials.map((x) => <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.label}>{x.icon}</a>)}
+        <div className="foot-top">
+          <div className="foot-brand">
+            <span className="brand-name">Sabbah<span>Soft</span></span>
+            <p>{lang === "ar" ? s.about_ar : s.about_en || s.about_ar}</p>
+            {socials.length > 0 && (
+              <div className="socials">
+                {socials.map((x) => <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.label}>{x.icon}</a>)}
+              </div>
+            )}
           </div>
-        )}
-        <div className="copy">© {new Date().getFullYear()} SabbahSoft — {t.rights}</div>
+          <nav className="foot-col" aria-label={t.footSystems}>
+            <h3>{t.footSystems}</h3>
+            {products.slice(0, 6).map((p) => <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`}>{pick(p, "name", lang)}</Link>)}
+          </nav>
+          <nav className="foot-col" aria-label={t.footLinks}>
+            <h3>{t.footLinks}</h3>
+            <Link href={`/${lang}#why`}>{t.navWhy}</Link>
+            <Link href={`/${lang}/news`}>{t.navNews}</Link>
+            <Link href={`/${lang}#contact`}>{t.navContact}</Link>
+          </nav>
+          {(s.phone || s.email || address) && (
+            <div className="foot-col">
+              <h3>{t.footContact}</h3>
+              {s.phone && <a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`}><bdi dir="ltr">{s.phone}</bdi></a>}
+              {s.email && <a href={`mailto:${s.email}`}><bdi dir="ltr">{s.email}</bdi></a>}
+              {address && <span>{address}</span>}
+            </div>
+          )}
+        </div>
+        <div className="foot-word" aria-hidden="true">SabbahSoft</div>
+        <div className="copy"><span>© {new Date().getFullYear()} SabbahSoft — {t.rights}</span><span>{t.footerTag}</span></div>
       </div>
       {wa && <a className="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Whatsapp size={28} /></a>}
     </footer>

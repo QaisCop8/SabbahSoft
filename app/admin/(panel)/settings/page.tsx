@@ -18,6 +18,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <Pair base="hero_title" label="العنوان الرئيسي" row={s} area rows={2} hint="سطر جديد = سطر جديد في العنوان" />
             <Pair base="hero_text" label="النص تحت العنوان" row={s} area rows={3} />
             <Pair base="about" label="نبذة عن الشركة" row={s} area rows={3} hint="تُستخدم في وصف الموقع لمحركات البحث" />
+            <Text name="demo_url" label="رابط «عرض تجريبي»" row={s} dir="ltr" hint="كل أزرار «عرض تجريبي» تفتح هذا الرابط — https://noonerp.sabbahsoft.com" />
           </div>
         </div>
         <div className="panel">

@@ -2,7 +2,9 @@
 // بيانات الاتصال فارغة عمداً: تُعبّأ من «الإعدادات» ولا يظهر في الموقع ما بقي فارغاً.
 
 export const SETTING_DEFAULTS: Record<string, string> = {
-  accent_color: "#2547F4",
+  accent_color: "#C2410C",
+  // أزرار «عرض تجريبي» تفتح هذا الرابط (نسخة تجريبية من نون ERP)
+  demo_url: "https://noonerp.sabbahsoft.com",
   hero_badge_ar: "برمجيات أعمال عربية متكاملة",
   hero_badge_en: "Complete Arabic-first business software",
   hero_title_ar: "أدر شركتك كلها\nمن نظام واحد",

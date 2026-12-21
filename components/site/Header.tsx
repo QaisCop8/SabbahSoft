@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { Dict, Lang } from "@/lib/i18n"
-import { Logo } from "@/components/site/Icons"
+import { ArrowOut, Logo } from "@/components/site/Icons"
 import { LangSwitch } from "@/components/site/LangSwitch"
 
 export function Brand({ lang, logoId }: { lang: Lang; logoId?: string }) {
@@ -12,10 +12,19 @@ export function Brand({ lang, logoId }: { lang: Lang; logoId?: string }) {
   )
 }
 
-export function Header({ lang, t, logoId }: { lang: Lang; t: Dict; logoId?: string }) {
+/** زر «عرض تجريبي»: يفتح نون ERP التجريبي في تبويب جديد */
+export function DemoButton({ href, label, className = "btn btn-accent", size }: { href: string; label: string; className?: string; size?: number }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      <span>{label}</span><ArrowOut size={size ?? 16} />
+    </a>
+  )
+}
+
+export function Header({ lang, t, logoId, demo }: { lang: Lang; t: Dict; logoId?: string; demo: string }) {
   return (
     <header className="site-header">
-      <div className="wrap">
+      <div className="navbar">
         <Brand lang={lang} logoId={logoId} />
         <nav className="nav" aria-label={lang === "ar" ? "القائمة الرئيسية" : "Main menu"}>
           <Link href={`/${lang}#solutions`}>{t.navSolutions}</Link>
@@ -25,7 +34,7 @@ export function Header({ lang, t, logoId }: { lang: Lang; t: Dict; logoId?: stri
         </nav>
         <span className="grow" />
         <LangSwitch lang={lang} label={t.otherLang} title={t.otherLangLabel} />
-        <Link href={`/${lang}#contact`} className="btn btn-accent">{t.requestDemo}</Link>
+        <DemoButton href={demo} label={t.tryDemo} />
       </div>
     </header>
   )

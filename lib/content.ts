@@ -45,3 +45,6 @@ export const mediaUrl = (id: number | string | null | undefined) => (id ? `/api/
 
 /** رابط آمن للشبكات الاجتماعية: http(s) فقط */
 export const safeUrl = (value: string) => (/^https?:\/\//i.test(value.trim()) ? value.trim() : "")
+
+/** رابط أزرار «عرض تجريبي» (الإعدادات ⇐ وإلا نون ERP التجريبي) */
+export const demoUrl = (s: Settings) => safeUrl(s.demo_url || "") || "https://noonerp.sabbahsoft.com"

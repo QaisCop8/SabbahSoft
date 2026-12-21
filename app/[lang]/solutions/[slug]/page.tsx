@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { paragraphs, pick, T, type Lang } from "@/lib/i18n"
-import { getProduct, getSettings, listProducts, mediaUrl } from "@/lib/content"
+import { demoUrl, getProduct, getSettings, listProducts, mediaUrl } from "@/lib/content"
 import { Arrow } from "@/components/site/Icons"
+import { DemoButton } from "@/components/site/Header"
 import { ContactSection } from "@/components/site/ContactSection"
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
@@ -24,14 +25,18 @@ export default async function Solution({ params }: Props) {
   const body = paragraphs(pick(p, "body", lang))
   return (
     <>
+      <div className="page-hero" />
       <article className="article">
         <Link href={`/${lang}#solutions`} className="back"><Arrow rtl={lang !== "ar"} size={16} />{t.back}</Link>
-        <p className="kicker" style={{ marginTop: 26 }}>{t.solutionsKicker}</p>
+        <p className="kicker" style={{ marginTop: 28 }}>{t.solutionsKicker}</p>
         <h1>{pick(p, "name", lang)}</h1>
-        <p className="lead" style={{ fontSize: 19 }}>{pick(p, "summary", lang)}</p>
+        <p className="lead" style={{ fontSize: 20 }}>{pick(p, "summary", lang)}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
+          <DemoButton href={demoUrl(s)} label={t.systemDemo} className="btn btn-ink btn-lg" size={18} />
+          <Link href="#contact" className="btn btn-line btn-lg">{t.ask}</Link>
+        </div>
         {img && <img className="cover" src={img} alt="" />}
-        {body.map((para, i) => <p key={i}>{para}</p>)}
-        <Link href="#contact" className="btn btn-dark btn-lg" style={{ marginTop: 12 }}>{t.learnMore}<Arrow rtl={lang === "ar"} /></Link>
+        {body.length > 0 && <div style={{ marginTop: img ? 0 : 36 }}>{body.map((para, i) => <p key={i}>{para}</p>)}</div>}
       </article>
       <ContactSection lang={lang} t={t} s={s} products={products} preset={p.slug} />
     </>

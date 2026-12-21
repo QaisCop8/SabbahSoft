@@ -22,7 +22,7 @@ export default async function NewsArticle({ params }: Props) {
   if (!n) notFound()
   const img = mediaUrl(n.image_id)
   return (
-    <article className="article">
+    <article className="article" style={{ paddingTop: 56 }}>
       <Link href={`/${lang}/news`} className="back"><Arrow rtl={lang !== "ar"} size={16} />{T[lang].back}</Link>
       <p className="kicker" style={{ marginTop: 26 }}>{pick(n, "tag", lang)} · {fmtDate(n.published_on, lang)}</p>
       <h1>{pick(n, "title", lang)}</h1>

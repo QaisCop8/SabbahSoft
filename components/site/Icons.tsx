@@ -7,7 +7,9 @@ const svg = (d: React.ReactNode, { size = 18, label }: P, sw = 2) => (
 
 export const Check = (p: P) => svg(<path d="M5 12.5l4.5 4.5L19 7.5" />, p, 2.4)
 export const Arrow = (p: P & { rtl?: boolean }) => svg(<path d={p.rtl ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"} />, p, 2.2)
-export const Phone = (p: P) => svg(<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />, p)
+/** سهم «يفتح خارج الموقع» */
+export const ArrowOut = (p: P) => svg(<path d="M8 16L16 8M9 8h7v7" />, p, 2.2)
+export const Phone =(p: P) => svg(<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />, p)
 export const Mail = (p: P) => svg(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>, p)
 export const Pin = (p: P) => svg(<><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>, p)
 export const Whatsapp = (p: P) => svg(<><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z" /><path d="M9 9.5c.3 2 2.2 4.3 4.7 5 .7.2 1.6-.3 1.8-1l-1.6-.9-.8.8c-1-.4-2-1.4-2.5-2.5l.8-.8-.9-1.6c-.7.2-1.6.4-1.5 1z" /></>, p, 1.6)

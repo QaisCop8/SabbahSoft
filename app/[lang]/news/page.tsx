@@ -14,9 +14,9 @@ export default async function NewsList({ params }: { params: Promise<{ lang: str
   const t = T[lang]
   const news = await listNews(60)
   return (
-    <section className="wrap section">
+    <section className="wrap section" style={{ paddingTop: 72 }}>
       <div className="section-head"><div><p className="kicker">{t.newsKicker}</p><h1 className="h2">{t.newsTitle}</h1></div></div>
-      {news.length ? <div className="news-grid">{news.map((n, i) => <NewsCard key={n.id} n={n} lang={lang} index={i} />)}</div>
+      {news.length ? <div className="news-grid">{news.map((n) => <NewsCard key={n.id} n={n} lang={lang} />)}</div>
         : <p className="lead">{t.noNews}</p>}
     </section>
   )
