@@ -2,7 +2,7 @@
 // بيانات الاتصال فارغة عمداً: تُعبّأ من «الإعدادات» ولا يظهر في الموقع ما بقي فارغاً.
 
 export const SETTING_DEFAULTS: Record<string, string> = {
-  accent_color: "#C2410C",
+  accent_color: "#1D5A28",
   // أزرار «عرض تجريبي» تفتح هذا الرابط (نسخة تجريبية من نون ERP)
   demo_url: "https://noonerp.sabbahsoft.com",
   hero_badge_ar: "برمجيات أعمال عربية متكاملة",
@@ -11,8 +11,8 @@ export const SETTING_DEFAULTS: Record<string, string> = {
   hero_title_en: "Run your whole business\nfrom one system",
   hero_text_ar: "نون ERP يجمع المحاسبة والمخازن والمبيعات ونقاط البيع والموارد البشرية في منصة سحابية واحدة، مع أنظمة متخصصة للمطاعم والمستشفيات ومحطات المحروقات والبلديات.",
   hero_text_en: "Noon ERP brings accounting, inventory, sales, point of sale and HR into one cloud platform, with dedicated systems for restaurants, hospitals, fuel stations and municipalities.",
-  about_ar: "صبّاح سوفت شركة برمجيات تطوّر أنظمة إدارة الأعمال باللغة العربية.",
-  about_en: "SabbahSoft builds Arabic-first business management software.",
+  about_ar: "شركة الصبّاح للبرمجة تطوّر أنظمة إدارة الأعمال باللغة العربية.",
+  about_en: "Al-Sabbah Software Solutions builds Arabic-first business management software.",
   phone: "",
   whatsapp: "",
   email: "",

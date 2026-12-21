@@ -19,7 +19,7 @@ export const T = {
     solutionsKicker: "الأنظمة", solutionsTitle: "اختر ما يناسب عملك، وأضف غيره متى شئت",
     solutionsText: "كل الأنظمة تعمل على قاعدة بيانات واحدة: لا نقل بيانات ولا تكرار إدخال بين الأقسام.",
     featured: "الأساس", open: "التفاصيل",
-    whyKicker: "لماذا صبّاح سوفت", whyTitle: "مبني لطريقة عمل السوق المحلي",
+    whyKicker: "لماذا شركة الصبّاح", whyTitle: "مبني لطريقة عمل السوق المحلي",
     whyText: "عملات متعددة وشيكات وفروع وصلاحيات دقيقة، وسندات وتقارير كما يعرفها محاسبك.",
     reasons: [
       { title: "عربي من الأساس", text: "واجهة عربية كاملة مع نسخة إنجليزية، وطباعة سندات بالعربية." },
@@ -45,7 +45,7 @@ export const T = {
     solutionsKicker: "Solutions", solutionsTitle: "Pick what fits your business, add more any time",
     solutionsText: "Every system runs on one database: no moving data and no double entry between departments.",
     featured: "The core", open: "Details",
-    whyKicker: "Why SabbahSoft", whyTitle: "Built for how the local market works",
+    whyKicker: "Why Al-Sabbah", whyTitle: "Built for how the local market works",
     whyText: "Multiple currencies, cheques, branches and fine-grained permissions, with vouchers and reports your accountant knows.",
     reasons: [
       { title: "Arabic from the ground up", text: "A complete Arabic interface with an English version, and Arabic voucher printing." },

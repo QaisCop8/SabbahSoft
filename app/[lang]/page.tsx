@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <section className="hero" id="top">
         <div className="wrap">
-          <p className="pill"><b>SabbahSoft</b>{rtl ? s.hero_badge_ar : s.hero_badge_en}</p>
+          <p className="pill"><b>Al-Sabbah</b>{rtl ? s.hero_badge_ar : s.hero_badge_en}</p>
           <h1>{title.length ? <>{title.join("\n")}{"\n"}</> : null}<span className="mark">{last}</span></h1>
           <p className="hero-text">{rtl ? s.hero_text_ar : s.hero_text_en}</p>
           <div className="hero-cta">

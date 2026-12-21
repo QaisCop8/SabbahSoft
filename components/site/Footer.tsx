@@ -22,7 +22,7 @@ export function Footer({ lang, t, s, products }: { lang: Lang; t: Dict; s: Setti
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <span className="brand-name">Sabbah<span>Soft</span></span>
+            <img className="foot-logo" src="/brand/sabbah-logo.png" alt="Al-Sabbah Software Solutions — شركة الصبّاح للبرمجة" width={210} height={167} />
             <p>{lang === "ar" ? s.about_ar : s.about_en || s.about_ar}</p>
             {socials.length > 0 && (
               <div className="socials">
@@ -49,8 +49,8 @@ export function Footer({ lang, t, s, products }: { lang: Lang; t: Dict; s: Setti
             </div>
           )}
         </div>
-        <div className="foot-word" aria-hidden="true">SabbahSoft</div>
-        <div className="copy"><span>© {new Date().getFullYear()} SabbahSoft — {t.rights}</span><span>{t.footerTag}</span></div>
+        <div className="foot-word" aria-hidden="true">Al-Sabbah</div>
+        <div className="copy"><span>© {new Date().getFullYear()} {lang === "ar" ? "شركة الصبّاح للبرمجة" : "Al-Sabbah Software Solutions"} — {t.rights}</span><span>{t.footerTag}</span></div>
       </div>
       {wa && <a className="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Whatsapp size={28} /></a>}
     </footer>

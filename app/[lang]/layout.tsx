@@ -19,10 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const l = (isLang(lang) ? lang : "ar") as Lang
   return {
     metadataBase: new URL(site),
-    title: { default: l === "ar" ? "صبّاح سوفت — SabbahSoft" : "SabbahSoft", template: `%s — SabbahSoft` },
+    title: l === "ar"
+      ? { default: "شركة الصبّاح للبرمجة — Al-Sabbah", template: "%s — شركة الصبّاح للبرمجة" }
+      : { default: "Al-Sabbah Software Solutions", template: "%s — Al-Sabbah" },
     description: l === "ar" ? s.hero_text_ar : s.hero_text_en,
     alternates: { languages: { ar: "/ar", en: "/en" } },
-    icons: s.logo_media_id ? { icon: `/api/media/${s.logo_media_id}` } : undefined,
+    icons: { icon: s.logo_media_id ? `/api/media/${s.logo_media_id}` : "/brand/sabbah-mark.png" },
   }
 }
 
@@ -30,7 +32,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const { lang } = await params
   if (!isLang(lang)) notFound()
   const [s, products] = await Promise.all([getSettings(), listProducts()])
-  const accent = /^#[0-9a-f]{6}$/i.test(s.accent_color) ? s.accent_color : "#C2410C"
+  const accent = /^#[0-9a-f]{6}$/i.test(s.accent_color) ? s.accent_color : "#1D5A28"
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${display.variable} ${body.variable}`}>
       <body style={{ ["--accent" as string]: accent }}>

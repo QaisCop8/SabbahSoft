@@ -1,13 +1,16 @@
 import Link from "next/link"
 import type { Dict, Lang } from "@/lib/i18n"
-import { ArrowOut, Logo } from "@/components/site/Icons"
+import { ArrowOut } from "@/components/site/Icons"
 import { LangSwitch } from "@/components/site/LangSwitch"
 
 export function Brand({ lang, logoId }: { lang: Lang; logoId?: string }) {
   return (
-    <Link href={`/${lang}`} className="brand" aria-label="SabbahSoft">
-      <span className="brand-mark">{logoId ? <img src={`/api/media/${logoId}`} alt="" /> : <Logo />}</span>
-      <span className="brand-name">Sabbah<span>Soft</span></span>
+    <Link href={`/${lang}`} className="brand" aria-label="Al-Sabbah Software Solutions">
+      <span className="brand-mark"><img src={logoId ? `/api/media/${logoId}` : "/brand/sabbah-mark.png"} alt="" /></span>
+      <span className="brand-text">
+        <span className="brand-name">Al-Sabbah</span>
+        <span className="brand-sub">{lang === "ar" ? "شركة الصبّاح للبرمجة" : "Software Solutions"}</span>
+      </span>
     </Link>
   )
 }

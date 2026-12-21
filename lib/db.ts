@@ -74,7 +74,7 @@ async function migrate() {
     await db.query(`INSERT INTO settings (key, value) VALUES ($1, $2) ON CONFLICT (key) DO NOTHING`, [key, value])
   }
   // إعادة التصميم 2026-12: لون الإبراز الافتراضي القديم (الأزرق) ⇐ الجديد، ما لم يختر المدير لوناً آخر
-  await db.query(`UPDATE settings SET value = $1 WHERE key = 'accent_color' AND lower(value) = '#2547f4'`, [SETTING_DEFAULTS.accent_color])
+  await db.query(`UPDATE settings SET value = $1 WHERE key = 'accent_color' AND lower(value) IN ('#2547f4', '#c2410c')`, [SETTING_DEFAULTS.accent_color])
   // الأنظمة: تُزرع مرة واحدة فقط (جدول فارغ)
   const { rows: [{ n }] } = await db.query(`SELECT COUNT(*)::int AS n FROM products`)
   if (!n) {

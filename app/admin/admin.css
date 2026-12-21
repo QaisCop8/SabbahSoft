@@ -1,5 +1,5 @@
 /* لوحة الإدارة: نفس ألوان الموقع، واجهة عمل هادئة */
-:root { --ink: #101828; --ink-2: #1B2538; --muted: #475467; --line: #E4E0D6; --ground: #F7F5F0; --accent: #2547F4; --danger: #B42318; }
+:root { --ink: #0E2818; --ink-2: #163823; --muted: #4F6357; --line: #DCE5D8; --ground: #F3F6F1; --accent: #1D5A28; --danger: #B42318; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font-size: 15px; }
 a { color: inherit; text-decoration: none; }
