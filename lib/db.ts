@@ -75,6 +75,11 @@ async function migrate() {
   }
   // إعادة التصميم 2026-12: لون الإبراز الافتراضي القديم (الأزرق) ⇐ الجديد، ما لم يختر المدير لوناً آخر
   await db.query(`UPDATE settings SET value = $1 WHERE key = 'accent_color' AND lower(value) IN ('#2547f4', '#c2410c')`, [SETTING_DEFAULTS.accent_color])
+  // نبذة الشركة: النصوص الافتراضية القديمة ⇐ الجديدة (بلا «باللغة العربية»)، ما لم يكتب المدير نصاً آخر
+  await db.query(`UPDATE settings SET value = $1 WHERE key = 'about_ar' AND value IN ($2, $3)`, [SETTING_DEFAULTS.about_ar,
+    "صبّاح سوفت شركة برمجيات تطوّر أنظمة إدارة الأعمال باللغة العربية.", "شركة الصبّاح للبرمجة تطوّر أنظمة إدارة الأعمال باللغة العربية."])
+  await db.query(`UPDATE settings SET value = $1 WHERE key = 'about_en' AND value IN ($2, $3)`, [SETTING_DEFAULTS.about_en,
+    "SabbahSoft builds Arabic-first business management software.", "Al-Sabbah Software Solutions builds Arabic-first business management software."])
   // الأنظمة: تُزرع مرة واحدة فقط (جدول فارغ)
   const { rows: [{ n }] } = await db.query(`SELECT COUNT(*)::int AS n FROM products`)
   if (!n) {

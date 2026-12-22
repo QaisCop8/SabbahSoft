@@ -11,7 +11,7 @@ export function pick(row: Record<string, any>, field: string, lang: Lang): strin
 
 export const T = {
   ar: {
-    navSolutions: "الأنظمة", navWhy: "لماذا نحن", navNews: "الأخبار", navContact: "تواصل معنا",
+    navHome: "الرئيسية", navSolutions: "الأنظمة", navWhy: "لماذا نحن", navNews: "الأخبار", navContact: "تواصل معنا",
     tryDemo: "عرض تجريبي", tryNoon: "جرّب نون ERP الآن", browse: "تصفّح الأنظمة", otherLang: "EN", otherLangLabel: "English",
     perks: ["عربي وإنجليزي", "سحابي أو على خادمك", "إدارة الفروع"],
     // لوحة توضيحية لشاشة نون ERP (أرقام للعرض فقط)
@@ -58,7 +58,7 @@ export const T = {
     systemDemo: "جرّب هذا النظام", ask: "اسأل عن هذا النظام",
   },
   en: {
-    navSolutions: "Solutions", navWhy: "Why us", navNews: "News", navContact: "Contact",
+    navHome: "Home", navSolutions: "Solutions", navWhy: "Why us", navNews: "News", navContact: "Contact",
     tryDemo: "Live demo", tryNoon: "Try Noon ERP now", browse: "Browse solutions", otherLang: "ع", otherLangLabel: "العربية",
     perks: ["Arabic & English", "Cloud or on-premises", "Branch management"],
     mock: {

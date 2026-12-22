@@ -28,7 +28,7 @@ export function Header({ lang, t, logoId, demo }: { lang: Lang; t: Dict; logoId?
       <div className="wrap navbar">
         <Brand lang={lang} logoId={logoId} />
         <nav className="nav" aria-label={lang === "ar" ? "القائمة الرئيسية" : "Main menu"}>
-          <Link href={`/${lang}#platform`}>{t.platformKicker}</Link>
+          <Link href={`/${lang}`}>{t.navHome}</Link>
           <Link href={`/${lang}#solutions`}>{t.navSolutions}</Link>
           <Link href={`/${lang}#why`}>{t.navWhy}</Link>
           <Link href={`/${lang}/news`}>{t.navNews}</Link>
