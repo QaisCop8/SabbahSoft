@@ -9,7 +9,7 @@ export default async function Panel({ children }: { children: React.ReactNode })
   return (
     <div className="shell">
       <aside className="side">
-        <div className="brand" style={{ display: "flex", alignItems: "center", gap: 8 }}><img src="/brand/sabbah-mark.png" alt="" width={30} height={30} />Al-Sabbah</div>
+        <div className="brand" style={{ display: "flex", alignItems: "center", gap: 8 }}><img src="/brand/noonerp-mark.png" alt="" width={30} height={30} />Noon ERP</div>
         <SideLink href="/admin" exact>الرئيسية</SideLink>
         <SideLink href="/admin/requests">الطلبات {pending?.n ? <span className="badge">{pending.n}</span> : null}</SideLink>
         <SideLink href="/admin/products">الأنظمة</SideLink>

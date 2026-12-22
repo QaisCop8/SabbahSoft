@@ -32,8 +32,8 @@ export default async function Solution({ params }: Props) {
         <h1>{pick(p, "name", lang)}</h1>
         <p className="lead" style={{ fontSize: 20 }}>{pick(p, "summary", lang)}</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
-          <DemoButton href={demoUrl(s)} label={t.systemDemo} className="btn btn-ink btn-lg" size={18} />
-          <Link href="#contact" className="btn btn-line btn-lg">{t.ask}</Link>
+          <DemoButton href={demoUrl(s)} label={t.systemDemo} className="btn btn-primary btn-lg" size={18} />
+          <Link href="#contact" className="btn btn-outline btn-lg">{t.ask}</Link>
         </div>
         {img && <img className="cover" src={img} alt="" />}
         {body.length > 0 && <div style={{ marginTop: img ? 0 : 36 }}>{body.map((para, i) => <p key={i}>{para}</p>)}</div>}

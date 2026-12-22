@@ -10,9 +10,9 @@ export function LangSwitch({ lang, label, title }: { lang: Lang; label: string; 
   const other: Lang = lang === "ar" ? "en" : "ar"
   const target = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${other}`)
   return (
-    <button type="button" className="btn btn-lang" title={title} aria-label={title} lang={other}
+    <button type="button" className="btn btn-lang" title={title} lang={other}
       onClick={() => { document.cookie = `ss_lang=${other}; path=/; max-age=31536000; samesite=lax`; router.push(target + window.location.hash) }}>
-      {label}
+      <span className="lang-long">{title}</span><span className="lang-short" aria-hidden="true">{label}</span>
     </button>
   )
 }

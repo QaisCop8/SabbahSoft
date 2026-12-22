@@ -1,8 +1,9 @@
 import Link from "next/link"
 import { pick, T, type Lang } from "@/lib/i18n"
 import { demoUrl, getSettings, listNews, listProducts, mediaUrl } from "@/lib/content"
-import { Arrow, Check } from "@/components/site/Icons"
+import { Arrow, CAP_ICONS, Check, ModuleIcon, WHY_ICONS } from "@/components/site/Icons"
 import { DemoButton } from "@/components/site/Header"
+import { Mockup } from "@/components/site/Mockup"
 import { ContactSection } from "@/components/site/ContactSection"
 import { NewsCard } from "@/components/site/NewsCard"
 
@@ -14,100 +15,118 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const [s, products, news] = await Promise.all([getSettings(), listProducts(), listNews(3)])
   const demo = demoUrl(s)
   const rtl = lang === "ar"
-  const bars = [42, 58, 47, 74, 63, 86, 70, 55]
-  // العنوان: السطر الأخير بلون الإبراز
-  const title = (rtl ? s.hero_title_ar : s.hero_title_en).split("\n")
-  const last = title.pop()
+  // العنوان في سطر واحد: الجزء الأول أصغر وداكن، والثاني أكبر وأخضر (السطر الجديد في الإعدادات يفصل الجزأين)
+  const [lead, ...restTitle] = (rtl ? s.hero_title_ar : s.hero_title_en).split("\n").map((x) => x.trim()).filter(Boolean)
+  const strong = restTitle.join(" ")
 
   return (
     <>
-      <section className="hero" id="top">
-        <div className="wrap">
-          <p className="pill"><b>Al-Sabbah</b>{rtl ? s.hero_badge_ar : s.hero_badge_en}</p>
-          <h1>{title.length ? <>{title.join("\n")}{"\n"}</> : null}<span className="mark">{last}</span></h1>
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <p className="eyebrow"><span className="pulse" />{rtl ? s.hero_badge_ar : s.hero_badge_en}</p>
+          <h1 className="hero-title">
+            {strong ? <><span className="t1">{lead}</span> <span className="t2">{strong}</span></> : <span className="t2">{lead}</span>}
+          </h1>
           <p className="hero-text">{rtl ? s.hero_text_ar : s.hero_text_en}</p>
           <div className="hero-cta">
-            <DemoButton href={demo} label={t.tryNoon} className="btn btn-ink btn-lg" size={18} />
-            <Link href="#solutions" className="btn btn-line btn-lg">{t.browse}</Link>
+            <DemoButton href={demo} label={t.tryNoon} className="btn btn-primary btn-lg" size={18} />
+            <Link href={`/${lang}#contact`} className="btn btn-outline btn-lg">{t.contactTitle}</Link>
           </div>
-          <div className="perks">{t.perks.map((p) => <span key={p}><Check size={16} />{p}</span>)}</div>
-
-          {/* نافذة المنتج: رسم توضيحي بلا أرقام */}
-          <div className="window" aria-hidden="true">
-            <div className="win-bar"><i /><i /><i /><span /></div>
-            <div className="win-body">
-              <div className="win-side">{t.win.menu.map((m, i) => <span key={m} className={i === 0 ? "on" : ""}>{m}</span>)}</div>
-              <div className="win-main">
-                <div className="win-title">{t.win.title}</div>
-                <div className="win-kpis">
-                  {t.win.kpis.map((k, i) => <div key={k} className={`kpi${i === 2 ? " hot" : ""}`}>{k}<b style={{ width: `${[68, 52, 60][i]}%` }} /><s /></div>)}
-                </div>
-                <div className="win-split">
-                  <div className="chart">{t.win.week}<div className="bars">{bars.map((h, i) => <i key={i} className={i === 5 ? "hot" : ""} style={{ height: `${h}%` }} />)}</div></div>
-                  <div className="feed">{t.win.latest}
-                    <div><i /><s /><em className="hot">{t.win.invoice}</em></div>
-                    <div><i /><s style={{ maxWidth: 70 }} /><em>{t.win.receipt}</em></div>
-                    <div><i /><s style={{ maxWidth: 80 }} /><em>{t.win.transfer}</em></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ul className="perks">{t.perks.map((p) => <li key={p}><Check size={15} />{p}</li>)}</ul>
         </div>
+        <div className="wrap"><Mockup t={t} rtl={rtl} /></div>
       </section>
 
-      <section className="sectors wrap" aria-label={t.sectorsLabel}>
-        <p>{t.sectorsLabel}</p>
-        <div>{products.map((p) => <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`}>{pick(p, "name", lang)}</Link>)}</div>
-      </section>
-
-      <section id="solutions" className="wrap section">
-        <div className="section-head">
-          <div><p className="kicker">{t.solutionsKicker}</p><h2 className="h2">{t.solutionsTitle}</h2></div>
-          <p className="lead">{t.solutionsText}</p>
-        </div>
-        <div className="bento">
-          {products.map((p, i) => (
-            <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`} className={`tile${i === 0 ? " feature" : ""}`}>
-              {i === 0 && <span className="badge">{t.featured}</span>}
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="icon">{p.image_id ? <img src={mediaUrl(p.image_id)!} alt="" /> : p.mark}</span>
-              <h3>{pick(p, "name", lang)}</h3>
-              <p>{pick(p, "summary", lang)}</p>
-              <span className="go">{t.open}<Arrow rtl={rtl} size={16} /></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section id="why" className="soft">
-        <div className="wrap section why">
-          <div className="why-head"><p className="kicker">{t.whyKicker}</p><h2 className="h2">{t.whyTitle}</h2><p className="lead">{t.whyText}</p></div>
-          <div className="why-list">
-            {t.reasons.map((r, i) => (
-              <div key={r.title} className="why-item"><div className="n">{String(i + 1).padStart(2, "0")}</div><h3>{r.title}</h3><p>{r.text}</p></div>
+      <section className="sectors" aria-label={t.sectorsLabel}>
+        <div className="wrap">
+          <p>{t.sectorsLabel}</p>
+          <div className="sector-row">
+            {products.map((p) => (
+              <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`}><ModuleIcon slug={p.slug} size={18} />{pick(p, "name", lang)}</Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingTop: 96 }}>
-        <div className="band">
-          <div><h2>{t.bandTitle}</h2><p>{t.bandText}</p></div>
-          <div className="row">
+      <section id="platform" className="section">
+        <div className="wrap">
+          <div className="head center">
+            <p className="kicker">{t.platformKicker}</p>
+            <h2 className="h2">{t.platformTitle}</h2>
+            <p className="lead">{t.platformText}</p>
+          </div>
+          <div className="caps">
+            {t.caps.map((c, i) => { const I = CAP_ICONS[i]; return (
+              <div key={c.title} className="cap"><span className="cap-ic"><I size={22} /></span><h3>{c.title}</h3><p>{c.text}</p></div>
+            ) })}
+          </div>
+        </div>
+      </section>
+
+      <section id="solutions" className="section tint">
+        <div className="wrap">
+          <div className="head split">
+            <div><p className="kicker">{t.solutionsKicker}</p><h2 className="h2">{t.solutionsTitle}</h2></div>
+            <p className="lead">{t.solutionsText}</p>
+          </div>
+          <div className="systems">
+            {products.map((p, i) => i === 0 ? (
+              <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`} className="sys sys-main">
+                <span className="sys-badge">{t.featured}</span>
+                <img className="sys-logo" src="/brand/noonerp-logo-dark.png" alt="" width={170} height={45} />
+                <h3>{pick(p, "name", lang)}</h3>
+                <p>{pick(p, "summary", lang)}</p>
+                <ul>{t.noonModules.map((m) => <li key={m}><Check size={15} />{m}</li>)}</ul>
+                <span className="go">{t.open}<Arrow rtl={rtl} size={16} /></span>
+              </Link>
+            ) : (
+              <Link key={p.slug} href={`/${lang}/solutions/${p.slug}`} className="sys">
+                <span className="sys-ic">{p.image_id ? <img src={mediaUrl(p.image_id)!} alt="" /> : <ModuleIcon slug={p.slug} />}</span>
+                <h3>{pick(p, "name", lang)}</h3>
+                <p>{pick(p, "summary", lang)}</p>
+                <span className="go">{t.open}<Arrow rtl={rtl} size={15} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="why" className="section">
+        <div className="wrap why">
+          <div className="why-head">
+            <p className="kicker">{t.whyKicker}</p>
+            <h2 className="h2">{t.whyTitle}</h2>
+            <p className="lead">{t.whyText}</p>
+            <DemoButton href={demo} label={t.tryDemo} className="btn btn-primary" />
+          </div>
+          <div className="why-grid">
+            {t.reasons.map((r, i) => { const I = WHY_ICONS[i]; return (
+              <div key={r.title} className="why-card"><span className="cap-ic"><I size={22} /></span><h3>{r.title}</h3><p>{r.text}</p></div>
+            ) })}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="cta-band">
+          <img className="cta-leaf" src="/brand/noonerp-mark.png" alt="" aria-hidden="true" />
+          <div className="cta-text"><h2>{t.bandTitle}</h2><p>{t.bandText}</p></div>
+          <div className="cta-row">
             <DemoButton href={demo} label={t.tryNoon} className="btn btn-white btn-lg" size={18} />
-            <Link href={`/${lang}#contact`} className="btn btn-ghost-dark btn-lg">{t.navContact}</Link>
+            <Link href={`/${lang}#contact`} className="btn btn-ghost-light btn-lg">{t.navContact}</Link>
           </div>
         </div>
       </section>
 
       {news.length > 0 && (
-        <section id="news" className="wrap section" style={{ paddingBottom: 0 }}>
-          <div className="section-head">
-            <div><p className="kicker">{t.newsKicker}</p><h2 className="h2">{t.newsTitle}</h2></div>
-            <Link href={`/${lang}/news`} className="link-arrow">{t.allNews}<Arrow rtl={rtl} size={16} /></Link>
+        <section id="news" className="section" style={{ paddingBottom: 0 }}>
+          <div className="wrap">
+            <div className="head split">
+              <div><p className="kicker">{t.newsKicker}</p><h2 className="h2">{t.newsTitle}</h2></div>
+              <Link href={`/${lang}/news`} className="link-arrow">{t.allNews}<Arrow rtl={rtl} size={16} /></Link>
+            </div>
+            <div className="news-grid">{news.map((n) => <NewsCard key={n.id} n={n} lang={lang} />)}</div>
           </div>
-          <div className="news-grid">{news.map((n) => <NewsCard key={n.id} n={n} lang={lang} />)}</div>
         </section>
       )}
 

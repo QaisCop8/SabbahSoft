@@ -36,7 +36,7 @@ export function ContactForm({ lang, t, products, preset }: { lang: Lang; t: Dict
       <input className="hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {state === "sent" && <p className="msg ok" role="status">{t.sent}</p>}
       {state === "error" && <p className="msg err" role="alert">{error}</p>}
-      <button type="submit" className="btn btn-accent btn-lg full" disabled={state === "sending"}>{state === "sending" ? t.sending : t.send}</button>
+      <button type="submit" className="btn btn-primary btn-lg full" disabled={state === "sending"}>{state === "sending" ? t.sending : t.send}</button>
     </form>
   )
 }

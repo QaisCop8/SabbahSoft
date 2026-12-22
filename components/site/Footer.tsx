@@ -22,8 +22,9 @@ export function Footer({ lang, t, s, products }: { lang: Lang; t: Dict; s: Setti
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <img className="foot-logo" src="/brand/sabbah-logo.png" alt="Al-Sabbah Software Solutions — شركة الصبّاح للبرمجة" width={210} height={167} />
+            <img className="foot-logo" src="/brand/noonerp-logo-dark.png" alt="Noon ERP — نون ERP" width={190} height={50} />
             <p>{lang === "ar" ? s.about_ar : s.about_en || s.about_ar}</p>
+            <p className="credit"><img src="/brand/sabbah-mark.png" alt="" width={22} height={20} />{t.credit}</p>
             {socials.length > 0 && (
               <div className="socials">
                 {socials.map((x) => <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.label}>{x.icon}</a>)}
@@ -49,7 +50,6 @@ export function Footer({ lang, t, s, products }: { lang: Lang; t: Dict; s: Setti
             </div>
           )}
         </div>
-        <div className="foot-word" aria-hidden="true">Al-Sabbah</div>
         <div className="copy"><span>© {new Date().getFullYear()} {lang === "ar" ? "شركة الصبّاح للبرمجة" : "Al-Sabbah Software Solutions"} — {t.rights}</span><span>{t.footerTag}</span></div>
       </div>
       {wa && <a className="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Whatsapp size={28} /></a>}
