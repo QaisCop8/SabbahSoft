@@ -34,7 +34,7 @@ export const getProduct = (slug: string) =>
   orFallback(() => q1<Product>(`SELECT * FROM products WHERE slug = $1 AND is_published`, [slug]), FALLBACK_PRODUCTS.find((p) => p.slug === slug) ?? null, "product")
 
 export async function listNews(limit = 50, all = false): Promise<News[]> {
-  const read = () => q<News>(`SELECT *, published_on::text AS published_on FROM news ${all ? "" : "WHERE is_published"} ORDER BY published_on DESC, id DESC LIMIT $1`, [limit])
+  const read = () => q<News>(`SELECT *, published_on::text AS published_on FROM news ${all ? "" : "WHERE is_published"} ORDER BY news.published_on DESC, news.id DESC LIMIT $1`, [limit])
   return all ? read() : orFallback(read, [], "news")
 }
 
