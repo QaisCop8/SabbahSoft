@@ -34,6 +34,14 @@ export const Fuel = (p: P) => svg(<><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2
 export const Building = (p: P) => svg(<><path d="M3 21h18M5 21V10l7-5 7 5v11" /><path d="M9 21v-5h6v5M9 11.5h.01M15 11.5h.01" /></>, p, 1.7)
 export const Frame = (p: P) => svg(<><rect x="4" y="3" width="16" height="18" rx="1" /><rect x="7.5" y="6.5" width="9" height="11" /><path d="M4 3l3.5 3.5M20 3l-3.5 3.5M4 21l3.5-3.5M20 21l-3.5-3.5" /></>, p, 1.6)
 export const People = (p: P) => svg(<><circle cx="9" cy="8" r="3.2" /><path d="M3 20a6 6 0 0 1 12 0" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.2A5 5 0 0 1 21 19" /></>, p, 1.7)
+export const Sun = (p: P) => svg(<><circle cx="12" cy="13" r="4" /><path d="M12 4v2M4.5 13h-2M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 20h18" /></>, p, 1.7)
+export const Sparkle = (p: P) => svg(<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />, p, 1.6)
+export const Search = (p: P) => svg(<><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></>, p, 1.8)
+export const Bell = (p: P) => svg(<><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>, p, 1.7)
+export const Menu = (p: P) => svg(<path d="M4 7h16M4 12h16M4 17h16" />, p, 1.8)
+export const Doc = (p: P) => svg(<><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>, p, 1.7)
+export const Trend = (p: P) => svg(<path d="M3 17l6-6 4 4 8-8M15 7h6v6" />, p, 1.9)
+export const Wallet = (p: P) => svg(<><rect x="3" y="6" width="18" height="14" rx="2.5" /><path d="M3 10h18M16 15h2" /></>, p, 1.7)
 export const Grid = (p: P) => svg(<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>, p, 1.7)
 
 /** أيقونة كل نظام حسب الـ slug (الأنظمة المضافة من لوحة الإدارة تأخذ أيقونة عامة) */
