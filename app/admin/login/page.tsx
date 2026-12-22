@@ -9,7 +9,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   return (
     <div className="login">
       <form action={loginAction} className="panel">
-        <img src="/brand/noonerp-logo.png" alt="Noon ERP" style={{ width: 200, height: "auto", margin: "0 auto 6px", display: "block" }} />
+        <img src="/brand/sabbah-logo.png" alt="Al-Sabbah Software Solutions" style={{ width: 170, height: "auto", margin: "0 auto 6px", display: "block" }} />
         <p>تسجيل الدخول إلى لوحة الإدارة</p>
         <Notice sp={sp} />
         <div style={{ display: "grid", gap: 14 }}>

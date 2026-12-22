@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       : { default: "Al-Sabbah Software Solutions", template: "%s — Al-Sabbah" },
     description: l === "ar" ? s.hero_text_ar : s.hero_text_en,
     alternates: { languages: { ar: "/ar", en: "/en" } },
-    icons: { icon: s.logo_media_id ? `/api/media/${s.logo_media_id}` : "/brand/noonerp-favicon.png" },
+    icons: { icon: s.logo_media_id ? `/api/media/${s.logo_media_id}` : "/brand/sabbah-mark.png" },
   }
 }
 

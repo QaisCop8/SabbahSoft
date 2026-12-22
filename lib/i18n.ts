@@ -17,7 +17,7 @@ export const T = {
     // نسخة توضيحية من الشاشة الرئيسية في نون ERP (أرقام للعرض فقط)
     mock: {
       company: "شركة الصبّاح للبرمجة", system: "نظام إدارة الموارد", menuSearch: "ابحث في القائمة...", menuLabel: "القائمة",
-      menu: [["الرئيسية", ""], ["الملخص الصباحي", ""], ["المساعد الذكي", ""], ["القوائم والتقارير", "23"], ["المحاسبة العامة", "10"], ["الشيكات", "7"], ["الكمبيالات", "13"], ["المستشفيات", "53"], ["إدارة الأصناف", "19"], ["المشتريات", "9"], ["المبيعات", "8"], ["نظام إدارة المطاعم", "14"]],
+      menu: [["الرئيسية", ""], ["الملخص الصباحي", ""], ["المساعد الذكي", ""], ["القوائم والتقارير", "23"], ["المحاسبة العامة", "10"], ["المبيعات", "8"], ["نقاط البيع", "14"], ["المشتريات", "9"], ["الشيكات", "7"], ["إدارة الأصناف", "19"], ["الكمبيالات", "13"], ["المستشفيات", "53"]],
       apps: "التطبيقات", home: "الرئيسية", search: "ابحث عن شاشة أو تقرير...", branch: "الفرع الرئيسي", user: "المدير", online: "متصل",
       date: "الثلاثاء، 22 كانون الأول 2026", currency: "ILS",
       kpis: [
@@ -30,6 +30,32 @@ export const T = {
       chart: "المبيعات والمشتريات", ranges: ["30 يوماً", "12 شهراً"], legend: ["صافي المبيعات", "المشتريات", "المقبوضات"],
       dates: ["23/11", "28/11", "3/12", "8/12", "13/12", "18/12"],
       summary: "ملخص الشهر", sumRows: [["إجمالي المبيعات", "49,870"], ["المرتجعات", "1,620"], ["صافي المبيعات", "48,250"], ["عدد الفواتير", "712"], ["متوسط الفاتورة", "67.77"]],
+      slides: [
+        { tab: "الرئيسية", caption: "لوحة المؤشرات: مبيعات اليوم والشهر والتدفق النقدي" },
+        { tab: "فاتورة مبيعات", caption: "فاتورة مبيعات بالوحدات والخصومات والضريبة" },
+        { tab: "الكاشير", caption: "كاشير سريع لنقاط البيع باللمس أو الباركود" },
+        { tab: "كشف حساب", caption: "كشف حساب عميل بالحركات والرصيد المتراكم" },
+      ],
+      prev: "الشاشة السابقة", next: "الشاشة التالية",
+      inv: {
+        fields: [["رقم السند", "SI-1042"], ["التاريخ", "22/12/2026"], ["العميل", "شركة النور للتجارة"], ["المستودع", "المستودع الرئيسي"], ["طريقة الدفع", "آجل"], ["المندوب", "أحمد خالد"]],
+        cols: ["#", "الصنف", "الوحدة", "الكمية", "السعر", "الخصم", "المجموع"],
+        rows: [["زيت زيتون 1 لتر", "كرتونة", "5", "180.00", "0.00", "900.00"], ["أرز بسمتي 5 كغ", "كيس", "12", "42.50", "10.00", "500.00"], ["سكر 10 كغ", "كيس", "8", "38.00", "0.00", "304.00"], ["معكرونة 500 غ", "كرتونة", "6", "64.00", "24.00", "360.00"]],
+        totals: [["الإجمالي", "2,098.00"], ["الخصم", "34.00"], ["الضريبة 16%", "330.24"], ["الصافي", "2,394.24"]],
+        actions: ["حفظ", "طباعة", "ترحيل"],
+      },
+      pos: {
+        cats: ["الكل", "مشروبات", "مخبوزات", "ألبان", "منظفات"],
+        items: [["قهوة عربية", "12.00"], ["عصير برتقال", "8.50"], ["خبز طابون", "5.00"], ["كرواسون", "6.00"], ["لبن 1 لتر", "7.50"], ["جبنة بيضاء", "22.00"], ["مياه معدنية", "2.00"], ["شاي أخضر", "9.00"]],
+        cart: "الفاتورة", lines: [["قهوة عربية", "2", "24.00"], ["كرواسون", "3", "18.00"], ["لبن 1 لتر", "1", "7.50"]],
+        total: "الإجمالي", totalV: "49.50", pay: ["نقدي", "بطاقة"], scan: "امسح الباركود أو ابحث عن صنف...",
+      },
+      stmt: {
+        account: "شركة النور للتجارة", period: "01/12/2026 — 22/12/2026",
+        cols: ["التاريخ", "البيان", "مدين", "دائن", "الرصيد"],
+        rows: [["01/12", "رصيد افتتاحي", "", "", "4,200.00"], ["05/12", "فاتورة مبيعات 1018", "1,850.00", "", "6,050.00"], ["09/12", "سند قبض 497", "", "3,000.00", "3,050.00"], ["14/12", "فاتورة مبيعات 1031", "2,640.00", "", "5,690.00"], ["18/12", "شيك وارد 3315", "", "2,500.00", "3,190.00"], ["22/12", "فاتورة مبيعات 1042", "2,394.24", "", "5,584.24"]],
+        sums: [["مجموع المدين", "6,884.24"], ["مجموع الدائن", "5,500.00"], ["الرصيد", "5,584.24"]],
+      },
     },
     sectorsLabel: "حلول جاهزة لقطاعات مختلفة",
     platformKicker: "المنصّة", platformTitle: "كل أقسام شركتك في نظام واحد",
@@ -70,7 +96,7 @@ export const T = {
     perks: ["Arabic & English", "Cloud or on-premises", "Branch management"],
     mock: {
       company: "Al-Sabbah Software", system: "Resource planning", menuSearch: "Search the menu...", menuLabel: "Menu",
-      menu: [["Home", ""], ["Morning briefing", ""], ["AI assistant", ""], ["Lists & reports", "23"], ["General accounting", "10"], ["Cheques", "7"], ["Bills of exchange", "13"], ["Hospitals", "53"], ["Items", "19"], ["Purchases", "9"], ["Sales", "8"], ["Restaurants", "14"]],
+      menu: [["Home", ""], ["Morning briefing", ""], ["AI assistant", ""], ["Lists & reports", "23"], ["General accounting", "10"], ["Sales", "8"], ["Point of sale", "14"], ["Purchases", "9"], ["Cheques", "7"], ["Items", "19"], ["Bills of exchange", "13"], ["Hospitals", "53"]],
       apps: "Apps", home: "Home", search: "Search for a screen or report...", branch: "Main branch", user: "Manager", online: "Online",
       date: "Tuesday, 22 December 2026", currency: "ILS",
       kpis: [
@@ -83,6 +109,32 @@ export const T = {
       chart: "Sales & purchases", ranges: ["30 days", "12 months"], legend: ["Net sales", "Purchases", "Receipts"],
       dates: ["23/11", "28/11", "3/12", "8/12", "13/12", "18/12"],
       summary: "Month summary", sumRows: [["Gross sales", "49,870"], ["Returns", "1,620"], ["Net sales", "48,250"], ["Invoices", "712"], ["Average invoice", "67.77"]],
+      slides: [
+        { tab: "Home", caption: "Dashboard: today's and this month's sales and cash flow" },
+        { tab: "Sales invoice", caption: "Sales invoices with units, discounts and tax" },
+        { tab: "Cashier", caption: "A fast point-of-sale cashier, by touch or barcode" },
+        { tab: "Account statement", caption: "Customer statements with transactions and running balance" },
+      ],
+      prev: "Previous screen", next: "Next screen",
+      inv: {
+        fields: [["Voucher no.", "SI-1042"], ["Date", "22/12/2026"], ["Customer", "Al-Noor Trading"], ["Warehouse", "Main warehouse"], ["Payment", "Credit"], ["Salesman", "Ahmad Khaled"]],
+        cols: ["#", "Item", "Unit", "Qty", "Price", "Discount", "Total"],
+        rows: [["Olive oil 1 L", "Carton", "5", "180.00", "0.00", "900.00"], ["Basmati rice 5 kg", "Bag", "12", "42.50", "10.00", "500.00"], ["Sugar 10 kg", "Bag", "8", "38.00", "0.00", "304.00"], ["Pasta 500 g", "Carton", "6", "64.00", "24.00", "360.00"]],
+        totals: [["Gross", "2,098.00"], ["Discount", "34.00"], ["VAT 16%", "330.24"], ["Net", "2,394.24"]],
+        actions: ["Save", "Print", "Post"],
+      },
+      pos: {
+        cats: ["All", "Drinks", "Bakery", "Dairy", "Cleaning"],
+        items: [["Arabic coffee", "12.00"], ["Orange juice", "8.50"], ["Taboon bread", "5.00"], ["Croissant", "6.00"], ["Laban 1 L", "7.50"], ["White cheese", "22.00"], ["Mineral water", "2.00"], ["Green tea", "9.00"]],
+        cart: "Receipt", lines: [["Arabic coffee", "2", "24.00"], ["Croissant", "3", "18.00"], ["Laban 1 L", "1", "7.50"]],
+        total: "Total", totalV: "49.50", pay: ["Cash", "Card"], scan: "Scan a barcode or search for an item...",
+      },
+      stmt: {
+        account: "Al-Noor Trading", period: "01/12/2026 — 22/12/2026",
+        cols: ["Date", "Description", "Debit", "Credit", "Balance"],
+        rows: [["01/12", "Opening balance", "", "", "4,200.00"], ["05/12", "Sales invoice 1018", "1,850.00", "", "6,050.00"], ["09/12", "Receipt 497", "", "3,000.00", "3,050.00"], ["14/12", "Sales invoice 1031", "2,640.00", "", "5,690.00"], ["18/12", "Incoming cheque 3315", "", "2,500.00", "3,190.00"], ["22/12", "Sales invoice 1042", "2,394.24", "", "5,584.24"]],
+        sums: [["Total debit", "6,884.24"], ["Total credit", "5,500.00"], ["Balance", "5,584.24"]],
+      },
     },
     sectorsLabel: "Ready-made solutions for different sectors",
     platformKicker: "Platform", platformTitle: "Every department of your company in one system",
