@@ -4,20 +4,21 @@ import {
 } from "@/components/site/Icons"
 import { Slides } from "@/components/site/Slides"
 
-// نسخة HTML/SVG من شاشات نون ERP في عرض شرائح — أرقام للعرض فقط، زخرفية (aria-hidden)
+// شاشات نون ERP في عرض شرائح: نسخ HTML/SVG + لقطة الكاشير الحقيقية — أرقام للعرض فقط، زخرفية (aria-hidden)
 const MENU: [typeof Grid, string][] = [
   [Grid, "#1D7A46"], [Sun, "#EA580C"], [Sparkle, "#7C3AED"], [People, "#16A34A"], [Ledger, "#EA580C"], [Truck, "#2563EB"],
   [Register, "#0D9488"], [Cart, "#DC2626"], [Cheque, "#16A34A"], [Box, "#65A30D"], [Doc, "#16A34A"], [Cross, "#16A34A"],
 ]
-/** بند القائمة النشط لكل شريحة: الرئيسية، المبيعات، نقاط البيع، القوائم والتقارير */
-const SLIDE_MENU = [0, 5, 6, 3]
-const SLIDE_ICONS = [Grid, Doc, Register, Ledger]
+/** بند القائمة النشط لكل شريحة: الرئيسية، المبيعات (القائمة والفاتورة)، نقاط البيع، القوائم والتقارير */
+const SLIDE_MENU = [0, 5, 5, 6, 3]
+const SLIDE_ICONS = [Grid, Doc, Doc, Register, Ledger]
+/** آخر 14 يوماً في قائمة الفواتير (0 = يوم بلا مبيعات، يُرسم رمادياً)؛ الأخير = اليوم */
+const LIST_BARS = [42, 0, 71, 18, 55, 0, 33, 64, 12, 0, 47, 28, 39, 100]
 const KPI_TONES = [{ ic: Trend, bg: "#12A06B" }, { ic: Cart, bg: "#2F7BF6" }, { ic: Box, bg: "#9B4DF2" }, { ic: Wallet, bg: "#F0505A" }]
 const SALES = [22, 26, 24, 31, 29, 35, 33, 30, 38, 36, 41, 39, 44, 40, 47, 52, 49, 55, 51, 58, 54, 61, 66, 60, 68, 72, 65, 74, 79, 76]
 const BUYS = [12, 10, 15, 13, 11, 18, 14, 12, 16, 20, 15, 13, 19, 17, 14, 22, 18, 16, 21, 19, 17, 24, 20, 18, 23, 21, 26, 22, 20, 25]
 const RECV = [16, 18, 17, 21, 20, 24, 22, 23, 26, 25, 28, 27, 31, 29, 32, 35, 33, 37, 36, 40, 38, 42, 45, 43, 47, 50, 48, 52, 55, 53]
 const SPARKS = [[4, 6, 5, 8, 7, 11, 10, 14], [6, 5, 7, 6, 9, 8, 10, 12], [7, 9, 6, 8, 10, 7, 9, 8], [5, 8, 6, 9, 7, 10, 9, 11]]
-const TILE_COLORS = ["#7C4A1E", "#F59E0B", "#B45309", "#D97706", "#0EA5E9", "#64748B", "#06B6D4", "#16A34A"]
 
 function path(values: number[], w: number, h: number, max: number, rtl: boolean) {
   const n = values.length
@@ -27,12 +28,13 @@ function path(values: number[], w: number, h: number, max: number, rtl: boolean)
   }).join(" ")
 }
 
-function PageHead({ icon: I, title, chips }: { icon: typeof Grid; title: string; chips: React.ReactNode }) {
+function PageHead({ icon: I, title, chips, action }: { icon: typeof Grid; title: string; chips: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="nx-head">
       <span className="nx-hic"><I size={20} /></span>
       <div><h4>{title}</h4><div className="nx-chips">{chips}</div></div>
       <span className="nx-line" />
+      {action}
     </div>
   )
 }
@@ -94,7 +96,7 @@ export function Mockup({ t, rtl }: { t: Dict; rtl: boolean }) {
 
   const invoice = (
     <>
-      <PageHead icon={Doc} title={m.slides[1].tab} chips={<><span>{m.inv.fields[0][1]}</span><span>{m.branch}</span></>} />
+      <PageHead icon={Doc} title={m.slides[2].tab} chips={<><span>{m.inv.fields[0][1]}</span><span>{m.branch}</span></>} />
       <div className="nx-card nx-inv-fields">
         {m.inv.fields.map(([l, v]) => <label key={l}><small>{l}</small><span>{v}</span></label>)}
       </div>
@@ -114,29 +116,49 @@ export function Mockup({ t, rtl }: { t: Dict; rtl: boolean }) {
     </>
   )
 
-  const cashier = (
-    <div className="nx-pos">
-      <div className="nx-pos-main">
-        <div className="nx-pos-scan"><Search size={14} />{m.pos.scan}</div>
-        <div className="nx-pos-cats">{m.pos.cats.map((c, i) => <span key={c} className={i === 0 ? "on" : ""}>{c}</span>)}</div>
-        <div className="nx-pos-grid">
-          {m.pos.items.map(([name, price], i) => (
-            <div key={name} className="nx-tile"><i style={{ background: `${TILE_COLORS[i]}22`, color: TILE_COLORS[i] }}>{name.slice(0, 1)}</i><b>{name}</b><small dir="ltr">{price}</small></div>
-          ))}
+  const list = (
+    <>
+      <PageHead icon={Doc} title={m.slides[1].tab} chips={<><span>{m.list.group}</span><em>{m.list.date}</em></>}
+        action={<span className="nx-add">+ <span>{m.list.add}</span><kbd>F5</kbd></span>} />
+      <div className="nx-lk">
+        <div className="net"><small>Σ {m.list.net}</small><b dir="ltr">{m.list.netV}</b><em>{m.list.netNote}</em></div>
+        <div><small># {m.list.count}</small><b dir="ltr">{m.list.countV}</b></div>
+        <div><small><Trend size={12} />{m.list.avg}</small><b dir="ltr">{m.list.avgV}</b></div>
+        <div><small><Sparkle size={12} />{m.list.max}</small><b dir="ltr">{m.list.maxV}</b></div>
+        <div className="bars">
+          <header><small>{m.list.last}</small><b dir="ltr">{m.list.lastV}</b></header>
+          <div className="nx-bars">{LIST_BARS.map((v, i) => <i key={i} className={v ? "" : "z"} style={{ height: `${Math.max(v, 8)}%` }} />)}</div>
         </div>
       </div>
-      <div className="nx-card nx-cart">
-        <div className="nx-card-h"><b><Register size={15} />{m.pos.cart}</b></div>
-        {m.pos.lines.map(([name, qty, total]) => <div key={name} className="nx-line-item"><span><b>{name}</b><small>× {qty}</small></span><b dir="ltr">{total}</b></div>)}
-        <div className="nx-cart-total"><span>{m.pos.total}</span><b dir="ltr">{m.pos.totalV}</b></div>
-        <div className="nx-pay">{m.pos.pay.map((p, i) => <span key={p} className={i === 0 ? "pri" : ""}>{p}</span>)}</div>
+      <div className="nx-lf">
+        <span className="q"><Search size={13} />{m.list.search}</span>
+        <span className="dt" dir="ltr">{m.list.from}<i>›</i>{m.list.to}</span>
+        <span className="seg">{m.list.ranges.map((r, i) => <span key={r} className={i === 2 ? "on" : ""}>{r}</span>)}</span>
+        <span className="go"><Search size={13} />{m.list.go}</span>
       </div>
-    </div>
+      <div className="nx-lt">
+        <header><b>{m.slides[1].tab}</b><u>{m.list.countV}</u><small>{m.list.hint}</small></header>
+        <table>
+          <thead><tr>{m.list.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+          <tbody>
+            {m.list.rows.map((r) => (
+              <tr key={r[1]}>
+                {r.map((c, j) => j === 4
+                  ? <td key={j}><span className={`nx-st${r[4] === m.list.rows[2][4] ? " d" : ""}`}>{c}</span></td>
+                  : <td key={j} dir={j === 0 || j === 1 || j === 6 ? "ltr" : undefined} className={j === 6 ? "amt" : undefined}>{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
+
+  const cashier = <img className="nx-shot" src="/screens/noon-cashier.png" alt={m.shot} width={1597} height={828} loading="lazy" />
 
   const statement = (
     <>
-      <PageHead icon={Ledger} title={m.slides[3].tab} chips={<><span>{m.stmt.account}</span><em>{m.stmt.period}</em></>} />
+      <PageHead icon={Ledger} title={m.slides[4].tab} chips={<><span>{m.stmt.account}</span><em>{m.stmt.period}</em></>} />
       <div className="nx-card nx-grow">
         <table className="nx-table nx-stmt">
           <thead><tr>{m.stmt.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
@@ -149,7 +171,7 @@ export function Mockup({ t, rtl }: { t: Dict; rtl: boolean }) {
     </>
   )
 
-  const pages = [home, invoice, cashier, statement]
+  const pages = [home, list, invoice, cashier, statement]
   return (
     <div className="mock-wrap">
       <Slides captions={m.slides.map((s) => s.caption)} prev={m.prev} next={m.next} rtl={rtl}>
@@ -164,9 +186,9 @@ export function Mockup({ t, rtl }: { t: Dict; rtl: boolean }) {
             <nav className="nx-menu">
               {m.menu.map(([label, count], i) => {
                 const [I, color] = MENU[i] ?? MENU[0]
-                const slide = SLIDE_MENU.indexOf(i)
+                const slides = SLIDE_MENU.flatMap((mi, si) => (mi === i ? [si] : []))
                 return (
-                  <span key={label} data-m={slide >= 0 ? slide : undefined}>
+                  <span key={label} data-m={slides.length ? slides.join(" ") : undefined}>
                     <em style={{ color, background: `${color}14` }}><I size={14} /></em>{label}{count && <u>{count}</u>}
                   </span>
                 )
@@ -189,7 +211,7 @@ export function Mockup({ t, rtl }: { t: Dict; rtl: boolean }) {
               {m.slides.map((s, i) => { const I = SLIDE_ICONS[i]; return <span key={s.tab} className="sw" data-s={i}><i /><I size={12} />{s.tab}</span> })}
             </div>
             <div className="nx-pages">
-              {pages.map((p, i) => <div key={i} className="nx-page nx-slide" data-s={i}>{p}</div>)}
+              {pages.map((p, i) => <div key={i} className={`nx-page nx-slide${p === cashier ? " nx-shotp" : ""}`} data-s={i}>{p}</div>)}
             </div>
           </div>
         </div>

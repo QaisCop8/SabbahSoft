@@ -32,6 +32,7 @@ export const T = {
       summary: "ملخص الشهر", sumRows: [["إجمالي المبيعات", "49,870"], ["المرتجعات", "1,620"], ["صافي المبيعات", "48,250"], ["عدد الفواتير", "712"], ["متوسط الفاتورة", "67.77"]],
       slides: [
         { tab: "الرئيسية", caption: "لوحة المؤشرات: مبيعات اليوم والشهر والتدفق النقدي" },
+        { tab: "فواتير المبيعات", caption: "قائمة الفواتير بمؤشرات الفترة والبحث برقم السند أو التاريخ" },
         { tab: "فاتورة مبيعات", caption: "فاتورة مبيعات بالوحدات والخصومات والضريبة" },
         { tab: "الكاشير", caption: "كاشير سريع لنقاط البيع باللمس أو الباركود" },
         { tab: "كشف حساب", caption: "كشف حساب عميل بالحركات والرصيد المتراكم" },
@@ -44,12 +45,17 @@ export const T = {
         totals: [["الإجمالي", "2,098.00"], ["الخصم", "34.00"], ["الضريبة 16%", "330.24"], ["الصافي", "2,394.24"]],
         actions: ["حفظ", "طباعة", "ترحيل"],
       },
-      pos: {
-        cats: ["الكل", "مشروبات", "مخبوزات", "ألبان", "منظفات"],
-        items: [["قهوة عربية", "12.00"], ["عصير برتقال", "8.50"], ["خبز طابون", "5.00"], ["كرواسون", "6.00"], ["لبن 1 لتر", "7.50"], ["جبنة بيضاء", "22.00"], ["مياه معدنية", "2.00"], ["شاي أخضر", "9.00"]],
-        cart: "الفاتورة", lines: [["قهوة عربية", "2", "24.00"], ["كرواسون", "3", "18.00"], ["لبن 1 لتر", "1", "7.50"]],
-        total: "الإجمالي", totalV: "49.50", pay: ["نقدي", "بطاقة"], scan: "امسح الباركود أو ابحث عن صنف...",
+      list: {
+        group: "الحركات", date: "الثلاثاء 22 كانون الأول", add: "إضافة فاتورة مبيعات",
+        net: "صافي المبالغ للفترة", netV: "84,516.40", netNote: "62 سند من أصل 1,284",
+        count: "عدد السندات", countV: "62", avg: "متوسط السند", avgV: "1,363.17", max: "أكبر سند", maxV: "9,850.00",
+        last: "آخر 14 يوماً", lastV: "3,574.74",
+        search: "ابحث برقم السند...", from: "01/12/2026", to: "22/12/2026", ranges: ["اليوم", "7 أيام", "هذا الشهر", "هذه السنة"], go: "بحث",
+        hint: "Enter أو نقر مزدوج لفتح السند",
+        cols: ["التاريخ", "رقم السند", "العميل", "البيان", "الحالة", "العملة", "المبلغ"],
+        rows: [["22/12/2026", "SI-1042", "شركة النور للتجارة", "فاتورة مبيعات آجلة", "مرحّل", "ILS", "2,394.24"], ["22/12/2026", "SI-1041", "سوبر ماركت الأمل", "مبيعات نقدية", "مرحّل", "ILS", "1,180.50"], ["21/12/2026", "SI-1040", "مطعم الزيتونة", "فاتورة مبيعات آجلة", "مسودة", "ILS", "642.00"], ["20/12/2026", "SI-1039", "صيدلية الشفاء", "فاتورة مبيعات آجلة", "مرحّل", "ILS", "3,215.80"], ["19/12/2026", "SI-1038", "مخابز الريف", "مبيعات نقدية", "مرحّل", "ILS", "486.25"], ["18/12/2026", "SI-1037", "شركة البيادر", "فاتورة مبيعات آجلة", "مرحّل", "ILS", "9,850.00"], ["18/12/2026", "SI-1036", "محمص الياسمين", "مبيعات نقدية", "مرحّل", "ILS", "318.40"]],
       },
+      shot: "شاشة الكاشير في نون ERP",
       stmt: {
         account: "شركة النور للتجارة", period: "01/12/2026 — 22/12/2026",
         cols: ["التاريخ", "البيان", "مدين", "دائن", "الرصيد"],
@@ -111,6 +117,7 @@ export const T = {
       summary: "Month summary", sumRows: [["Gross sales", "49,870"], ["Returns", "1,620"], ["Net sales", "48,250"], ["Invoices", "712"], ["Average invoice", "67.77"]],
       slides: [
         { tab: "Home", caption: "Dashboard: today's and this month's sales and cash flow" },
+        { tab: "Sales invoices", caption: "The invoice list with period figures and search by number or date" },
         { tab: "Sales invoice", caption: "Sales invoices with units, discounts and tax" },
         { tab: "Cashier", caption: "A fast point-of-sale cashier, by touch or barcode" },
         { tab: "Account statement", caption: "Customer statements with transactions and running balance" },
@@ -123,12 +130,17 @@ export const T = {
         totals: [["Gross", "2,098.00"], ["Discount", "34.00"], ["VAT 16%", "330.24"], ["Net", "2,394.24"]],
         actions: ["Save", "Print", "Post"],
       },
-      pos: {
-        cats: ["All", "Drinks", "Bakery", "Dairy", "Cleaning"],
-        items: [["Arabic coffee", "12.00"], ["Orange juice", "8.50"], ["Taboon bread", "5.00"], ["Croissant", "6.00"], ["Laban 1 L", "7.50"], ["White cheese", "22.00"], ["Mineral water", "2.00"], ["Green tea", "9.00"]],
-        cart: "Receipt", lines: [["Arabic coffee", "2", "24.00"], ["Croissant", "3", "18.00"], ["Laban 1 L", "1", "7.50"]],
-        total: "Total", totalV: "49.50", pay: ["Cash", "Card"], scan: "Scan a barcode or search for an item...",
+      list: {
+        group: "Transactions", date: "Tuesday 22 December", add: "New sales invoice",
+        net: "Net amount for the period", netV: "84,516.40", netNote: "62 of 1,284 vouchers",
+        count: "Vouchers", countV: "62", avg: "Average voucher", avgV: "1,363.17", max: "Largest voucher", maxV: "9,850.00",
+        last: "Last 14 days", lastV: "3,574.74",
+        search: "Search by voucher number...", from: "01/12/2026", to: "22/12/2026", ranges: ["Today", "7 days", "This month", "This year"], go: "Search",
+        hint: "Enter or double-click to open a voucher",
+        cols: ["Date", "Voucher no.", "Customer", "Description", "Status", "Currency", "Amount"],
+        rows: [["22/12/2026", "SI-1042", "Al-Noor Trading", "Credit sales invoice", "Posted", "ILS", "2,394.24"], ["22/12/2026", "SI-1041", "Al-Amal Supermarket", "Cash sale", "Posted", "ILS", "1,180.50"], ["21/12/2026", "SI-1040", "Al-Zaytouna Restaurant", "Credit sales invoice", "Draft", "ILS", "642.00"], ["20/12/2026", "SI-1039", "Al-Shifa Pharmacy", "Credit sales invoice", "Posted", "ILS", "3,215.80"], ["19/12/2026", "SI-1038", "Al-Reef Bakeries", "Cash sale", "Posted", "ILS", "486.25"], ["18/12/2026", "SI-1037", "Al-Bayader Co.", "Credit sales invoice", "Posted", "ILS", "9,850.00"], ["18/12/2026", "SI-1036", "Yasmine Roastery", "Cash sale", "Posted", "ILS", "318.40"]],
       },
+      shot: "The Noon ERP cashier screen",
       stmt: {
         account: "Al-Noor Trading", period: "01/12/2026 — 22/12/2026",
         cols: ["Date", "Description", "Debit", "Credit", "Balance"],
