@@ -80,6 +80,9 @@ async function migrate() {
     "صبّاح سوفت شركة برمجيات تطوّر أنظمة إدارة الأعمال باللغة العربية.", "شركة الصبّاح للبرمجة تطوّر أنظمة إدارة الأعمال باللغة العربية."])
   await db.query(`UPDATE settings SET value = $1 WHERE key = 'about_en' AND value IN ($2, $3)`, [SETTING_DEFAULTS.about_en,
     "SabbahSoft builds Arabic-first business management software.", "Al-Sabbah Software Solutions builds Arabic-first business management software."])
+  // 2026-12-24: أُزيلت الشارة فوق عنوان الصفحة الرئيسية ⇐ تفريغ النص الافتراضي القديم، ما لم يكتب المدير نصاً آخر
+  await db.query(`UPDATE settings SET value = '' WHERE (key = 'hero_badge_ar' AND value = $1) OR (key = 'hero_badge_en' AND value = $2)`,
+    ["برمجيات أعمال عربية متكاملة", "Complete Arabic-first business software"])
   // الأنظمة: تُزرع مرة واحدة فقط (جدول فارغ)
   const { rows: [{ n }] } = await db.query(`SELECT COUNT(*)::int AS n FROM products`)
   if (!n) {

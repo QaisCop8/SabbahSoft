@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <section className="hero">
         <div className="wrap hero-inner">
-          <p className="eyebrow"><span className="pulse" />{rtl ? s.hero_badge_ar : s.hero_badge_en}</p>
+          {(rtl ? s.hero_badge_ar : s.hero_badge_en)?.trim() ? <p className="eyebrow"><span className="pulse" />{rtl ? s.hero_badge_ar : s.hero_badge_en}</p> : null}
           <h1 className="hero-title">
             {strong ? <><span className="t1">{lead}</span> <span className="t2">{strong}</span></> : <span className="t2">{lead}</span>}
           </h1>

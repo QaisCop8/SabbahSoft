@@ -5,8 +5,8 @@ export const SETTING_DEFAULTS: Record<string, string> = {
   accent_color: "#1D5A28",
   // أزرار «عرض تجريبي» تفتح هذا الرابط (نسخة تجريبية من نون ERP)
   demo_url: "https://noonerp.sabbahsoft.com",
-  hero_badge_ar: "برمجيات أعمال عربية متكاملة",
-  hero_badge_en: "Complete Arabic-first business software",
+  hero_badge_ar: "",
+  hero_badge_en: "",
   hero_title_ar: "أدر شركتك كلها\nمن نظام واحد",
   hero_title_en: "Run your whole business\nfrom one system",
   hero_text_ar: "نون ERP يجمع المحاسبة والمخازن والمبيعات ونقاط البيع والموارد البشرية في منصة سحابية واحدة، مع أنظمة متخصصة للمطاعم والمستشفيات ومحطات المحروقات والبلديات.",
